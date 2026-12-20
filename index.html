@@ -3,918 +3,464 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JHONTHEDON // Official Merch Drop 001</title>
-    <!-- Tailwind CSS -->
+    <title>JHONTHEDON | Official Merch Store</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Anton (Display) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Anton', 'sans-serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#09090b',
-                        ember: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                            glow: 'rgba(245, 158, 11, 0.35)',
-                        }
-                    },
-                    animation: {
-                        'marquee': 'marquee 22s linear infinite',
-                        'float': 'float 5s ease-in-out infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0%)' },
-                            '100%': { transform: 'translateX(-50%)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(1deg)' },
-                            '50%': { transform: 'translateY(-12px) rotate(-1deg)' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
-                            '50%': { opacity: '0.85', transform: 'scale(1.04)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body {
             background-color: #09090b;
-            color: #fafafa;
+            color: #f4f4f5;
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
         }
-
-        /* Subtle Grain Texture Overlay */
-        .bg-noise {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-            background-size: 24px 24px;
+        .font-display {
+            font-family: 'Anton', sans-serif;
+            letter-spacing: 0.04em;
         }
-
-        /* Fire Glow Utilities */
-        .ember-shadow {
-            box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.35);
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
         }
-        .ember-border-hover:hover {
-            border-color: rgba(245, 158, 11, 0.65);
-            box-shadow: 0 12px 35px -10px rgba(245, 158, 11, 0.25);
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 18s linear infinite;
         }
-
-        /* Glassmorphism Card */
-        .glass-card {
-            background: rgba(24, 24, 27, 0.65);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #09090b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #f59e0b;
-        }
-
-        /* Marquee Container Pause on Hover */
-        .marquee-wrapper:hover .animate-marquee {
+        .animate-marquee:hover {
             animation-play-state: paused;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float 4.5s ease-in-out 1.2s infinite;
+        }
+        .fire-glow {
+            box-shadow: 0 0 60px -15px rgba(245, 158, 11, 0.35);
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 35px -5px rgba(245, 158, 11, 0.25);
         }
     </style>
 </head>
-<body class="font-sans antialiased bg-obsidian bg-noise selection:bg-amber-500 selection:text-black">
+<body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-amber-400 selection:text-black">
 
-    <!-- ========================
-         STICKY NAVIGATION BAR
-    ========================= -->
-    <header class="sticky top-0 z-40 w-full border-b border-zinc-800/80 bg-obsidian/80 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <a href="#" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-                    <i data-lucide="flame" class="w-5 h-5 text-black fill-black"></i>
-                </div>
-                <span class="font-display text-2xl sm:text-3xl tracking-wider text-white group-hover:text-amber-400 transition-colors">
-                    JHON<span class="text-amber-500">THE</span>DON
-                </span>
+    <!-- Navigation -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#09090b]/85 border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="font-display text-2xl sm:text-3xl tracking-wider text-white flex items-center gap-2">
+                <span class="text-amber-400">JHON</span>THEDON
+                <span class="hidden sm:inline-block text-[10px] font-sans font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-400 border border-amber-400/30">DROP 001</span>
             </a>
 
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-widest text-zinc-400">
-                <a href="#drop" class="hover:text-amber-400 transition-colors" onclick="filterProducts('all')">Drop</a>
-                <a href="#drop" class="hover:text-amber-400 transition-colors" onclick="filterProducts('hoodies')">Hoodies</a>
-                <a href="#drop" class="hover:text-amber-400 transition-colors" onclick="filterProducts('tees')">Tees</a>
-                <a href="#drop" class="hover:text-amber-400 transition-colors" onclick="filterProducts('accessories')">Accessories</a>
-                <a href="#about" class="hover:text-amber-400 transition-colors">About</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-300">
+                <a href="#merch" class="hover:text-amber-400 transition-colors">MERCH</a>
+                <a href="#story" class="hover:text-amber-400 transition-colors">QUALITY</a>
+                <a href="#newsletter" class="hover:text-amber-400 transition-colors">VIP DROP</a>
             </nav>
 
-            <!-- Cart & Mobile Menu Actions -->
-            <div class="flex items-center gap-3">
-                <button id="open-cart-btn" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-amber-500 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all active:scale-95">
-                    <i data-lucide="shopping-bag" class="w-4 h-4 text-amber-400"></i>
-                    <span class="hidden sm:inline">Cart</span>
-                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amber-500 text-black text-xs font-extrabold">0</span>
-                </button>
-            </div>
+            <button id="cart-toggle-btn" class="relative flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-amber-400/60 transition-all cursor-pointer">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span class="text-sm font-bold hidden sm:inline">CART</span>
+                <span id="cart-count" class="inline-flex items-center justify-center w-5 h-5 text-xs font-black rounded-full bg-amber-400 text-black">0</span>
+            </button>
         </div>
     </header>
 
-    <!-- ========================
-         HERO SECTION
-    ========================= -->
-    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
-        <!-- Ambient Fire Glow Background -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] sm:w-[750px] sm:h-[750px] bg-gradient-to-tr from-orange-600/20 via-amber-500/15 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24">
+        <!-- Ambient Fire Glows -->
+        <div class="pointer-events-none absolute -top-32 left-1/4 w-96 h-96 bg-amber-500/20 rounded-full blur-[120px]"></div>
+        <div class="pointer-events-none absolute bottom-0 right-1/4 w-96 h-96 bg-orange-600/15 rounded-full blur-[120px]"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                <!-- Left Copy -->
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest mb-6">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                        Live Now // Drop 001
-                    </div>
-
-                    <h1 class="font-display text-6xl sm:text-7xl md:text-8xl xl:text-[108px] leading-[0.9] tracking-tight text-white uppercase drop-shadow-sm">
-                        JHON<span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-500 to-orange-500">THE</span>DON
-                    </h1>
-
-                    <p class="mt-4 font-display text-xl sm:text-2xl md:text-3xl tracking-wider text-zinc-300 uppercase">
-                        Official Merch Drop <span class="text-amber-500">//</span> Limited Edition
-                    </p>
-
-                    <p class="mt-5 max-w-xl mx-auto lg:mx-0 text-zinc-400 text-base sm:text-lg leading-relaxed">
-                        Heavyweight streetwear engineered for legends. Featuring the iconic Man Face emblem, No. 7 heritage details, and fiery hallway chaos graphics. Once it sells out, it's gone forever.
-                    </p>
-
-                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#drop" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-display text-xl tracking-wider uppercase shadow-lg shadow-amber-500/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
-                            Shop The Drop
-                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900/90 border border-zinc-700 hover:border-amber-500/60 text-white font-display text-xl tracking-wider uppercase hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
-                            Explore Lookbook
-                        </a>
-                    </div>
-
-                    <!-- Mini Trust Stats -->
-                    <div class="mt-10 pt-8 border-t border-zinc-800/80 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
-                        <div>
-                            <div class="font-display text-2xl sm:text-3xl text-amber-400">400</div>
-                            <div class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">GSM Cotton</div>
-                        </div>
-                        <div>
-                            <div class="font-display text-2xl sm:text-3xl text-white">NO. 7</div>
-                            <div class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Edition Run</div>
-                        </div>
-                        <div>
-                            <div class="font-display text-2xl sm:text-3xl text-white">24H</div>
-                            <div class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">Fast Dispatch</div>
-                        </div>
-                    </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="lg:col-span-7 text-center lg:text-left z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-extrabold uppercase tracking-widest mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    OFFICIAL ROBLOX STREETWEAR DROP
                 </div>
+                <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.95] text-white uppercase mb-6">
+                    DRIP SO <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500">CERTIFIED</span><br>
+                    IT'S ON FIRE.
+                </h1>
+                <p class="text-zinc-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                    Official <strong class="text-white">JHONTHEDON</strong> #7 Edition capsule. Heavyweight streetwear energy meets the iconic Man Face legacy. Cop the drop before it's gone.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#merch" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-amber-500/20 text-center">
+                        SHOP THE DROP
+                    </a>
+                    <a href="https://www.roblox.com/catalog/607785314/ROBLOX-Jacket" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-amber-400/50 text-white font-bold text-sm uppercase tracking-wider transition-all text-center">
+                        ROBLOX JACKET LINK ↗
+                    </a>
+                </div>
+            </div>
 
-                <!-- Right Centerpiece Hero Visual -->
-                <div class="lg:col-span-5 flex justify-center relative">
-                    <div class="relative w-full max-w-[380px] sm:max-w-[430px] animate-float">
-                        <!-- Glowing Amber/Fire Halo -->
-                        <div class="absolute -inset-4 bg-gradient-to-tr from-orange-600 via-amber-500 to-yellow-300 rounded-[2.5rem] blur-2xl opacity-50 animate-pulse-glow"></div>
-
-                        <!-- Framed Image Container -->
-                        <div class="relative rounded-[2rem] p-2 bg-gradient-to-b from-amber-400 via-orange-600 to-zinc-900 shadow-2xl">
-                            <div class="relative rounded-[1.6rem] overflow-hidden bg-zinc-950 aspect-[4/4.2]">
-                                <img
-                                    src="image.jpg"
-                                    alt="JHONTHEDON Official Mascot"
-                                    class="w-full h-full object-cover object-center scale-105 hover:scale-110 transition-transform duration-700"
-                                    onerror="this.onerror=null; this.src='https://placehold.co/600x600/18181b/f59e0b?text=JHONTHEDON';"
-                                >
-                                <!-- Bottom Gradient Vignette -->
-                                <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-                                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                                    <div>
-                                        <p class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Official Mascot</p>
-                                        <p class="font-display text-2xl tracking-wider text-white">JHONTHEDON</p>
-                                    </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-display text-lg tracking-wider">#07</span>
-                                </div>
+            <!-- Hero Visual with Floating Badges -->
+            <div class="lg:col-span-5 relative flex justify-center">
+                <div class="relative w-full max-w-sm">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-amber-400/40 bg-zinc-900 fire-glow aspect-[4/5]">
+                        <img src="image.jpg" alt="JHONTHEDON Official Mascot" onerror="this.src='https://placehold.co/600x750/18181b/fbbf24?text=JHONTHEDON'" class="w-full h-full object-cover object-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#09090b]/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-[11px] font-bold text-amber-400 uppercase tracking-widest">Limited Capsule</p>
+                                <p class="font-display text-2xl text-white">JHONTHEDON #7</p>
                             </div>
+                            <span class="px-3 py-1 rounded-full bg-amber-400 text-black text-xs font-black">LIVE</span>
                         </div>
+                    </div>
 
-                        <!-- Floating Badges -->
-                        <div class="absolute -top-4 -left-4 sm:-left-6 px-4 py-2 rounded-xl glass-card border border-amber-500/50 shadow-xl flex items-center gap-2 -rotate-6">
-                            <i data-lucide="badge-check" class="w-4 h-4 text-amber-400"></i>
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-white">Man Face Certified</span>
-                        </div>
-                        <div class="absolute -bottom-3 -right-3 sm:-right-6 px-4 py-2 rounded-xl bg-amber-500 text-black shadow-xl shadow-amber-500/30 flex items-center gap-1.5 rotate-3">
-                            <i data-lucide="flame" class="w-4 h-4 fill-black"></i>
-                            <span class="text-xs font-black uppercase tracking-wider">#7 Edition</span>
-                        </div>
+                    <!-- Floating Badge 1 -->
+                    <div class="animate-float absolute -top-4 -left-4 sm:-left-8 px-4 py-2 rounded-2xl bg-zinc-950/95 border border-amber-400/50 shadow-xl backdrop-blur">
+                        <p class="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Verified Icon</p>
+                        <p class="text-xs sm:text-sm font-black text-amber-400">MAN FACE CERTIFIED</p>
+                    </div>
+
+                    <!-- Floating Badge 2 -->
+                    <div class="animate-float-delayed absolute -bottom-4 -right-4 sm:-right-8 px-4 py-2 rounded-2xl bg-amber-400 text-black shadow-xl">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">Series</p>
+                        <p class="font-display text-lg leading-none">#7 EDITION</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========================
-         MARQUEE TICKER BANNER
-    ========================= -->
-    <div class="marquee-wrapper w-full bg-amber-500 text-black py-3 overflow-hidden border-y-2 border-amber-300 select-none">
-        <div class="flex whitespace-nowrap animate-marquee font-display text-xl sm:text-2xl tracking-widest uppercase">
-            <span class="mx-6">JHONTHEDON OFFICIAL MERCH</span>
-            <span class="mx-3">★</span>
-            <span class="mx-6">WORLDWIDE SHIPPING</span>
-            <span class="mx-3">★</span>
-            <span class="mx-6">LIMITED DROP 001</span>
-            <span class="mx-3">★</span>
-            <span class="mx-6">NO. 7 COLLECTION</span>
-            <span class="mx-3">★</span>
-            <!-- Duplicate for seamless loop -->
-            <span class="mx-6">JHONTHEDON OFFICIAL MERCH</span>
-            <span class="mx-3">★</span>
-            <span class="mx-6">WORLDWIDE SHIPPING</span>
-            <span class="mx-3">★</span>
-            <span class="mx-6">LIMITED DROP 001</span>
-            <span class="mx-3">★</span>
-            <span class="mx-6">NO. 7 COLLECTION</span>
-            <span class="mx-3">★</span>
+    <!-- Scrolling Gold Marquee Banner -->
+    <div class="w-full bg-amber-400 text-black py-3 overflow-hidden border-y-2 border-amber-300">
+        <div class="animate-marquee font-display text-xl sm:text-2xl tracking-widest uppercase">
+            <span class="mx-6">🔥 JHONTHEDON DROP 001</span>
+            <span class="mx-6">★ MAN FACE CERTIFIED</span>
+            <span class="mx-6">⚡ #7 EDITION STREETWEAR</span>
+            <span class="mx-6">🔥 HTTPS://WWW.ROBLOX.COM/CATALOG/607785314/ROBLOX-JACKET</span>
+            <span class="mx-6">★ WORLDWIDE SHIPPING</span>
+            <span class="mx-6">🔥 JHONTHEDON DROP 001</span>
+            <span class="mx-6">★ MAN FACE CERTIFIED</span>
+            <span class="mx-6">⚡ #7 EDITION STREETWEAR</span>
+            <span class="mx-6">🔥 HTTPS://WWW.ROBLOX.COM/CATALOG/607785314/ROBLOX-JACKET</span>
+            <span class="mx-6">★ WORLDWIDE SHIPPING</span>
         </div>
     </div>
 
-    <!-- ========================
-         FEATURED PRODUCTS GRID
-    ========================= -->
-    <section id="drop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-        <!-- Section Header & Filter Pills -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <!-- Merch / Product Section (ALL MERCH REPLACED WITH ROBLOX JACKET LINK SPAM) -->
+    <section id="merch" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-                <p class="text-amber-500 text-xs font-bold uppercase tracking-[0.25em] mb-2">Collection 001</p>
-                <h2 class="font-display text-4xl sm:text-6xl tracking-wide text-white uppercase">
-                    Featured <span class="text-amber-500">Drop</span>
+                <p class="text-amber-400 text-xs font-extrabold uppercase tracking-widest mb-2">Official Catalog Override</p>
+                <h2 class="font-display text-4xl sm:text-5xl text-white uppercase leading-none">
+                    ALL MERCH = <span class="text-amber-400">ROBLOX JACKET</span>
                 </h2>
+                <a href="https://www.roblox.com/catalog/607785314/ROBLOX-Jacket" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs sm:text-sm text-amber-400 underline hover:text-amber-300 break-all font-mono">
+                    https://www.roblox.com/catalog/607785314/ROBLOX-Jacket
+                </a>
             </div>
 
             <!-- Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2" id="filter-container">
-                <button data-filter="all" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-amber-500 text-black shadow-lg shadow-amber-500/20">
-                    All
-                </button>
-                <button data-filter="hoodies" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600">
-                    Hoodies
-                </button>
-                <button data-filter="tees" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600">
-                    Tees
-                </button>
-                <button data-filter="accessories" class="filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600">
-                    Accessories
-                </button>
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-400 text-black transition-all cursor-pointer">All</button>
+                <button data-filter="hoodies" class="filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-400/50 transition-all cursor-pointer">Hoodies</button>
+                <button data-filter="tees" class="filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-400/50 transition-all cursor-pointer">Tees</button>
+                <button data-filter="accessories" class="filter-btn px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-400/50 transition-all cursor-pointer">Accessories</button>
             </div>
         </div>
 
-        <!-- Products Grid (Populated via JS) -->
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Rendered by JavaScript -->
+        </div>
     </section>
 
-    <!-- ========================
-         BRAND / HYPE SECTION
-    ========================= -->
-    <section id="about" class="relative py-20 sm:py-28 border-t border-zinc-800/80 overflow-hidden">
-        <div class="absolute right-0 bottom-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+    <!-- Brand Story & Perks Section -->
+    <section id="story" class="border-y border-zinc-800/80 bg-zinc-950/60 py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-3xl p-6 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                <!-- Left Image -->
-                <div class="lg:col-span-5 relative group">
-                    <div class="absolute -inset-2 bg-gradient-to-tr from-amber-500/40 to-orange-600/20 rounded-2xl blur-xl opacity-60 group-hover:opacity-100 transition-opacity"></div>
-                    <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 aspect-square bg-zinc-950">
-                        <img
-                            src="image.jpg"
-                            alt="JHONTHEDON Aesthetic"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x600/18181b/f59e0b?text=JHONTHEDON';"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                        <div class="absolute bottom-4 left-4 right-4 flex items-center gap-2">
-                            <span class="px-3 py-1 rounded-lg bg-black/70 backdrop-blur border border-amber-500/40 text-amber-400 text-xs font-bold uppercase tracking-widest">
-                                Hallway Chaos Aesthetic
-                            </span>
-                        </div>
-                    </div>
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-amber-400 text-xs font-extrabold uppercase tracking-widest mb-2">Built Different</p>
+                <h2 class="font-display text-4xl sm:text-5xl text-white uppercase">WHY JHONTHEDON?</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-4">🔥</div>
+                    <h3 class="font-display text-2xl text-white uppercase mb-2">Heavyweight Quality</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">500GSM luxury street fleece, pre-shrunk fit, and fiery gold detailing built for daily flexing.</p>
                 </div>
-
-                <!-- Right Copy & Perks -->
-                <div class="lg:col-span-7">
-                    <p class="text-amber-500 text-xs font-bold uppercase tracking-[0.25em] mb-3">The Legend Behind The Drop</p>
-                    <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-white uppercase leading-[0.95]">
-                        Built For <span class="text-amber-500">Chaos.</span><br>Crafted For <span class="text-amber-500">Legends.</span>
-                    </h2>
-                    <p class="mt-5 text-zinc-400 text-base sm:text-lg leading-relaxed">
-                        What started as the most iconic hallway stance in Roblox culture is now an uncompromising streetwear capsule. Every garment is custom-cut, heavyweight, and screen-printed with high-density amber & ember inks that hit as hard in real life as they do in-game.
-                    </p>
-
-                    <!-- Perks Grid -->
-                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800">
-                            <i data-lucide="layers" class="w-6 h-6 text-amber-400 mb-3"></i>
-                            <h3 class="font-display text-xl text-white uppercase tracking-wide">400GSM Cotton</h3>
-                            <p class="text-xs text-zinc-400 mt-1">Heavyweight boxy fleece built to last decades.</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800">
-                            <i data-lucide="globe" class="w-6 h-6 text-amber-400 mb-3"></i>
-                            <h3 class="font-display text-xl text-white uppercase tracking-wide">Worldwide Ship</h3>
-                            <p class="text-xs text-zinc-400 mt-1">Tracked express delivery to over 150 countries.</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800">
-                            <i data-lucide="sparkles" class="w-6 h-6 text-amber-400 mb-3"></i>
-                            <h3 class="font-display text-xl text-white uppercase tracking-wide">Numbered Runs</h3>
-                            <p class="text-xs text-zinc-400 mt-1">Strictly limited batches. No restocks ever.</p>
-                        </div>
-                    </div>
+                <div class="p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-4">😎</div>
+                    <h3 class="font-display text-2xl text-white uppercase mb-2">Man Face Certified</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Every single item is officially linked straight to the legendary ROBLOX Jacket catalog page.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-4">⚡</div>
+                    <h3 class="font-display text-2xl text-white uppercase mb-2">Fast Worldwide Ship</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Tracked express fulfillment straight to your door so you never miss the next lobby meetup.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========================
-         NEWSLETTER & FOOTER
-    ========================= -->
-    <footer class="border-t border-zinc-800/80 bg-zinc-950/90 pt-16 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-zinc-800/80">
-                <!-- Brand Info -->
-                <div class="lg:col-span-5">
-                    <a href="#" class="inline-flex items-center gap-2 mb-4">
-                        <div class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center">
-                            <i data-lucide="flame" class="w-5 h-5 text-black fill-black"></i>
-                        </div>
-                        <span class="font-display text-3xl tracking-wider text-white">
-                            JHON<span class="text-amber-500">THE</span>DON
-                        </span>
-                    </a>
-                    <p class="text-zinc-400 text-sm max-w-sm leading-relaxed">
-                        The official streetwear hub for the Man Face Certified movement. Drop 001 available while supplies last.
-                    </p>
-                    <div class="flex items-center gap-3 mt-6">
-                        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-amber-400 hover:border-amber-500/50 transition-colors">
-                            <i data-lucide="instagram" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#" aria-label="Twitter" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-amber-400 hover:border-amber-500/50 transition-colors">
-                            <i data-lucide="twitter" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#" aria-label="Youtube" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-amber-400 hover:border-amber-500/50 transition-colors">
-                            <i data-lucide="youtube" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
+    <!-- Newsletter Footer -->
+    <footer id="newsletter" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-950 to-black border border-amber-400/30 p-8 sm:p-12 text-center mb-12">
+            <p class="text-amber-400 text-xs font-extrabold uppercase tracking-widest mb-2">Early Access</p>
+            <h2 class="font-display text-4xl sm:text-5xl text-white uppercase mb-4">JOIN DROP 002 VIP LIST</h2>
+            <p class="text-zinc-400 text-sm sm:text-base max-w-lg mx-auto mb-6">Get notified the second new JHONTHEDON merch drops.</p>
+            <form id="newsletter-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input id="newsletter-email" type="email" required placeholder="Enter your email..." class="flex-1 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 focus:border-amber-400 outline-none text-sm text-white placeholder-zinc-500">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black text-sm uppercase tracking-wider transition-all cursor-pointer">
+                    JOIN VIP
+                </button>
+            </form>
+            <p id="newsletter-msg" class="text-amber-400 text-xs font-bold mt-3 hidden">You're locked in for Drop 002 VIP access! 🔥</p>
+        </div>
 
-                <!-- Newsletter Signup -->
-                <div class="lg:col-span-7">
-                    <h3 class="font-display text-2xl sm:text-3xl text-white uppercase tracking-wide">
-                        Get <span class="text-amber-500">Early Access</span> To Drop 002
-                    </h3>
-                    <p class="text-zinc-400 text-sm mt-2 mb-5">
-                        Join the VIP list for secret passwords, restock alerts, and exclusive #7 edition giveaways.
-                    </p>
-                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3">
-                        <input
-                            type="email"
-                            id="newsletter-email"
-                            required
-                            placeholder="Enter your email address..."
-                            class="flex-1 px-5 py-3.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 transition-colors text-sm"
-                        >
-                        <button
-                            type="submit"
-                            class="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display text-lg tracking-wider uppercase transition-all active:scale-95 whitespace-nowrap"
-                        >
-                            Join Drop List
-                        </button>
-                    </form>
-                    <p id="newsletter-msg" class="text-xs text-amber-400 mt-3 hidden font-semibold"></p>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-                <p>© 2026 JHONTHEDON. All rights reserved.</p>
-                <div class="flex items-center gap-6">
-                    <a href="#" class="hover:text-zinc-300 transition-colors">Shipping Policy</a>
-                    <a href="#" class="hover:text-zinc-300 transition-colors">Returns</a>
-                    <a href="#" class="hover:text-zinc-300 transition-colors">Size Guide</a>
-                </div>
-            </div>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-800 pt-8 text-xs text-zinc-500">
+            <p class="font-display text-lg text-white tracking-wider"><span class="text-amber-400">JHON</span>THEDON</p>
+            <a href="https://www.roblox.com/catalog/607785314/ROBLOX-Jacket" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline break-all font-mono">
+                https://www.roblox.com/catalog/607785314/ROBLOX-Jacket
+            </a>
+            <p>© 2026 JHONTHEDON Official Merch.</p>
         </div>
     </footer>
 
-    <!-- ========================
-         SLIDE-OVER CART DRAWER
-    ========================= -->
-    <div id="cart-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-zinc-950 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-        <!-- Drawer Header -->
-        <div class="p-6 border-b border-zinc-800 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-500"></i>
-                <h2 class="font-display text-2xl tracking-wider text-white uppercase">Your Cart</h2>
-                <span id="drawer-item-count" class="ml-1 text-xs font-bold text-zinc-400">(0 items)</span>
-            </div>
-            <button id="close-cart-btn" class="p-2 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
-                <i data-lucide="x" class="w-5 h-5"></i>
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#09090b] border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+            <h3 class="font-display text-2xl text-white uppercase">YOUR CART</h3>
+            <button id="cart-close-btn" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
             </button>
         </div>
 
-        <!-- Cart Items List -->
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Populated dynamically -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <p class="text-zinc-500 text-sm text-center py-12">Your cart is empty.</p>
         </div>
 
-        <!-- Drawer Footer -->
-        <div class="p-6 border-t border-zinc-800 bg-zinc-900/50 space-y-4">
-            <div class="flex items-center justify-between text-sm">
-                <span class="text-zinc-400 uppercase tracking-wider font-semibold">Subtotal</span>
+        <div class="p-5 border-t border-zinc-800 bg-zinc-950">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-sm font-semibold text-zinc-400">Subtotal</span>
                 <span id="cart-subtotal" class="font-display text-2xl text-amber-400">$0.00</span>
             </div>
-            <p class="text-[11px] text-zinc-500">Taxes and worldwide shipping calculated at checkout.</p>
-            <button id="checkout-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-display text-xl tracking-wider uppercase shadow-lg shadow-amber-500/20 transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none">
-                Checkout Now
+            <button id="checkout-btn" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black text-sm uppercase tracking-wider transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                CHECKOUT NOW
             </button>
         </div>
     </aside>
 
-    <!-- ========================
-         CHECKOUT CONFIRMATION MODAL
-    ========================= -->
-    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-        <div class="glass-card border border-amber-500/40 rounded-3xl max-w-md w-full p-8 text-center relative shadow-2xl ember-shadow">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center mb-5">
-                <i data-lucide="check-circle-2" class="w-9 h-9 text-amber-400"></i>
-            </div>
-            <h3 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide">Order Confirmed!</h3>
-            <p class="text-zinc-300 text-sm mt-3 leading-relaxed">
-                Welcome to the <span class="text-amber-400 font-bold">JHONTHEDON</span> club. Your order <span id="order-number" class="font-mono text-white bg-zinc-800 px-2 py-0.5 rounded">#JTD-7042</span> has been locked in for priority dispatch.
-            </p>
-            <div class="mt-6 p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-400">
-                Order Total: <span id="modal-total" class="text-amber-400 font-bold text-sm ml-1">$0.00</span>
-            </div>
-            <button id="close-modal-btn" class="mt-6 w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-display text-lg tracking-wider uppercase transition-all">
-                Back To Store
+    <!-- Checkout Confirmation Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-zinc-950 border border-amber-400/50 p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-400/15 border border-amber-400 text-amber-400 flex items-center justify-center text-3xl mb-4">✓</div>
+            <h3 class="font-display text-3xl text-white uppercase mb-2">ORDER CONFIRMED!</h3>
+            <p class="text-sm text-zinc-400 mb-4">Thanks for repping JHONTHEDON. Now grab the jacket directly:</p>
+            <a href="https://www.roblox.com/catalog/607785314/ROBLOX-Jacket" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-4 rounded-xl bg-zinc-900 border border-amber-400/40 text-amber-400 text-xs font-mono break-all hover:bg-zinc-800 mb-6">
+                https://www.roblox.com/catalog/607785314/ROBLOX-Jacket
+            </a>
+            <button id="close-modal-btn" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black text-sm uppercase tracking-wider cursor-pointer">
+                BACK TO STORE
             </button>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-amber-500 text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
-        <i data-lucide="flame" class="w-4 h-4 fill-black"></i>
-        <span id="toast-text">Added to cart</span>
-    </div>
-
-    <!-- ========================
-         APPLICATION JAVASCRIPT
-    ========================= -->
     <script>
-        // 1. Product Catalog Data
+        const ROBLOX_URL = "https://www.roblox.com/catalog/607785314/ROBLOX-Jacket";
+
+        // ALL merch items replaced with ROBLOX Jacket link spam
         const products = [
-            {
-                id: 'p1',
-                name: 'Man Face Heavyweight Hoodie',
-                category: 'hoodies',
-                price: 65.00,
-                badge: 'Bestseller',
-                hasSizes: true,
-                description: '400GSM boxy black fleece with oversized Man Face front print & glowing ember accents.',
-                mockupType: 'hoodie'
-            },
-            {
-                id: 'p2',
-                name: 'No. 7 Fire Graphic Tee',
-                category: 'tees',
-                price: 38.00,
-                badge: 'Limited',
-                hasSizes: true,
-                description: 'Oversized vintage-wash black tee featuring full-color JHONTHEDON hallway art.',
-                mockupType: 'tee'
-            },
-            {
-                id: 'p3',
-                name: 'Hallway Chaos Zip-Up',
-                category: 'hoodies',
-                price: 72.00,
-                badge: 'New Drop',
-                hasSizes: true,
-                description: 'Full-zip stealth jacket with metallic gold chest emblem and back silhouette graphic.',
-                mockupType: 'zipup'
-            },
-            {
-                id: 'p4',
-                name: "JhonTheDon Collector's Poster",
-                category: 'accessories',
-                price: 22.00,
-                badge: 'Limited',
-                hasSizes: false,
-                description: '18x24" matte archival gallery print of the iconic image.jpg centerpiece.',
-                mockupType: 'poster'
-            },
-            {
-                id: 'p5',
-                name: 'Gold Crest Snapback Cap',
-                category: 'accessories',
-                price: 32.00,
-                badge: 'Bestseller',
-                hasSizes: false,
-                description: 'Structured obsidian cap with high-relief gold embroidery and woven mascot patch.',
-                mockupType: 'cap'
-            },
-            {
-                id: 'p6',
-                name: 'Certified Legend Ceramic Mug',
-                category: 'accessories',
-                price: 18.00,
-                badge: 'Hot',
-                hasSizes: false,
-                description: '11oz matte black ceramic mug with wraparound vibrant print. Dishwasher safe.',
-                mockupType: 'mug'
-            }
+            { id: 1, category: "hoodies", price: 0, badge: "JACKET SPAM #1" },
+            { id: 2, category: "hoodies", price: 0, badge: "JACKET SPAM #2" },
+            { id: 3, category: "tees", price: 0, badge: "JACKET SPAM #3" },
+            { id: 4, category: "tees", price: 0, badge: "JACKET SPAM #4" },
+            { id: 5, category: "accessories", price: 0, badge: "JACKET SPAM #5" },
+            { id: 6, category: "accessories", price: 0, badge: "JACKET SPAM #6" }
         ];
 
-        // Track selected size per product card
         const selectedSizes = {};
-        products.forEach(p => { if (p.hasSizes) selectedSizes[p.id] = 'L'; });
-
-        // Cart State
+        products.forEach(p => selectedSizes[p.id] = "L");
         let cart = [];
-        let activeFilter = 'all';
 
-        // 2. CSS-Styled Product Mockup Generator (Incorporates image.jpg directly)
-        function renderProductMockup(product) {
-            const imgTag = `<img src="image.jpg" alt="${product.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/300x300/18181b/f59e0b?text=JTD';">`;
+        const productGrid = document.getElementById("product-grid");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const cartCountEl = document.getElementById("cart-count");
+        const cartItemsEl = document.getElementById("cart-items");
+        const cartSubtotalEl = document.getElementById("cart-subtotal");
+        const cartDrawer = document.getElementById("cart-drawer");
+        const cartBackdrop = document.getElementById("cart-backdrop");
+        const checkoutBtn = document.getElementById("checkout-btn");
+        const checkoutModal = document.getElementById("checkout-modal");
 
-            switch (product.mockupType) {
-                case 'hoodie':
-                    return `
-                        <div class="relative w-44 h-48 sm:w-48 sm:h-52 mx-auto flex flex-col items-center justify-center">
-                            <!-- Hoodie Hood & Shoulders Silhouette -->
-                            <div class="w-20 h-6 bg-zinc-900 border-t border-x border-zinc-700 rounded-t-3xl -mb-1 z-10"></div>
-                            <div class="relative w-full h-40 bg-gradient-to-b from-zinc-800 to-zinc-950 rounded-t-[2.2rem] rounded-b-xl border border-zinc-700/80 shadow-2xl flex items-center justify-center overflow-hidden">
-                                <!-- Graphic Print -->
-                                <div class="w-24 h-24 rounded-lg overflow-hidden border-2 border-amber-500/80 shadow-[0_0_20px_rgba(245,158,11,0.4)] -mt-3">
-                                    ${imgTag}
-                                </div>
-                                <!-- Hoodie Pocket -->
-                                <div class="absolute bottom-2 w-24 h-7 border-t border-x border-zinc-700/60 rounded-t-lg bg-black/25"></div>
-                                <!-- Subtle Label -->
-                                <span class="absolute bottom-3 text-[8px] font-bold tracking-[0.2em] text-amber-400/90 uppercase">JHONTHEDON</span>
-                            </div>
-                        </div>`;
-                case 'tee':
-                    return `
-                        <div class="relative w-48 h-48 mx-auto flex items-center justify-center">
-                            <!-- Sleeves -->
-                            <div class="absolute top-6 left-1 w-10 h-14 bg-zinc-900 border border-zinc-700/70 rounded-l-lg -rotate-12"></div>
-                            <div class="absolute top-6 right-1 w-10 h-14 bg-zinc-900 border border-zinc-700/70 rounded-r-lg rotate-12"></div>
-                            <!-- Body -->
-                            <div class="relative z-10 w-32 h-44 bg-gradient-to-b from-zinc-800 via-zinc-900 to-zinc-950 rounded-t-2xl rounded-b-md border border-zinc-700 shadow-2xl flex flex-col items-center pt-5">
-                                <div class="w-10 h-3 rounded-b-full bg-zinc-950 border-b border-zinc-700 -mt-5 mb-3"></div>
-                                <div class="w-22 h-24 p-0.5 bg-gradient-to-tr from-amber-500 to-orange-500 rounded-md shadow-lg">
-                                    <div class="w-20 h-22 overflow-hidden rounded-sm">${imgTag}</div>
-                                </div>
-                                <span class="mt-2 font-display text-xs tracking-widest text-amber-400">NO. 7</span>
-                            </div>
-                        </div>`;
-                case 'zipup':
-                    return `
-                        <div class="relative w-44 h-48 mx-auto flex flex-col items-center justify-center">
-                            <div class="w-16 h-5 bg-zinc-900 border border-zinc-700 rounded-t-xl -mb-1 z-10"></div>
-                            <div class="relative w-full h-40 bg-gradient-to-b from-zinc-900 to-black rounded-t-[2rem] rounded-b-xl border border-zinc-700 shadow-2xl overflow-hidden flex items-center justify-center">
-                                <!-- Center Zipper Line -->
-                                <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1 bg-gradient-to-b from-amber-400 via-zinc-500 to-amber-500 opacity-80"></div>
-                                <!-- Left Chest Gold Emblem -->
-                                <div class="absolute top-8 left-7 w-11 h-11 rounded-md overflow-hidden border border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.5)]">
-                                    ${imgTag}
-                                </div>
-                                <!-- Right Chest #7 -->
-                                <div class="absolute top-9 right-8 font-display text-2xl text-amber-400">#7</div>
-                            </div>
-                        </div>`;
-                case 'poster':
-                    return `
-                        <div class="relative w-36 h-48 mx-auto bg-zinc-950 p-2 rounded-sm border-4 border-zinc-800 shadow-[0_15px_35px_rgba(0,0,0,0.8)] rotate-1 group-hover:rotate-0 transition-transform duration-300">
-                            <div class="relative w-full h-full overflow-hidden border border-amber-500/40">
-                                ${imgTag}
-                                <div class="absolute inset-x-0 bottom-0 bg-black/80 py-1 text-center">
-                                    <span class="font-display text-xs tracking-[0.2em] text-amber-400">JHONTHEDON</span>
-                                </div>
-                            </div>
-                        </div>`;
-                case 'cap':
-                    return `
-                        <div class="relative w-48 h-40 mx-auto flex flex-col items-center justify-center">
-                            <!-- Crown -->
-                            <div class="relative w-36 h-24 bg-gradient-to-b from-zinc-800 to-zinc-950 rounded-t-full border border-zinc-700 flex items-center justify-center overflow-hidden shadow-xl">
-                                <div class="w-14 h-14 rounded-lg overflow-hidden border-2 border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.5)] mt-3">
-                                    ${imgTag}
-                                </div>
-                            </div>
-                            <!-- Brim -->
-                            <div class="w-44 h-6 -mt-2 bg-gradient-to-r from-zinc-900 via-amber-500/20 to-zinc-900 rounded-b-full border border-amber-500/40 shadow-2xl"></div>
-                        </div>`;
-                case 'mug':
-                    return `
-                        <div class="relative w-44 h-40 mx-auto flex items-center justify-center">
-                            <!-- Mug Handle -->
-                            <div class="absolute right-4 w-10 h-20 border-[6px] border-zinc-800 rounded-r-3xl"></div>
-                            <!-- Mug Body -->
-                            <div class="relative z-10 w-28 h-32 bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-950 rounded-b-2xl rounded-t-md border border-zinc-700 shadow-2xl flex items-center justify-center overflow-hidden">
-                                <div class="w-20 h-20 rounded-md overflow-hidden border border-amber-500/70 shadow-lg">
-                                    ${imgTag}
-                                </div>
-                            </div>
-                        </div>`;
-                default:
-                    return imgTag;
-            }
-        }
+        function renderProducts(filter = "all") {
+            const list = filter === "all" ? products : products.filter(p => p.category === filter);
+            productGrid.innerHTML = list.map(p => `
+                <article class="group rounded-2xl bg-zinc-900/70 border border-zinc-800 hover:border-amber-400/60 overflow-hidden flex flex-col transition-all card-glow">
+                    <a href="${ROBLOX_URL}" target="_blank" rel="noopener noreferrer" class="relative block aspect-square bg-zinc-950 overflow-hidden">
+                        <img src="jac.png" alt="${ROBLOX_URL}" onerror="this.src='https://placehold.co/500x500/18181b/fbbf24?text=ROBLOX+JACKET'" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-4">
+                            <span class="text-[10px] font-mono text-amber-400 break-all leading-tight underline">${ROBLOX_URL}</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-400 text-black text-[10px] font-black uppercase tracking-wider">
+                            ${p.badge}
+                        </span>
+                    </a>
 
-        // 3. Render Products Grid
-        function renderProducts() {
-            const grid = document.getElementById('products-grid');
-            const filtered = activeFilter === 'all'
-                ? products
-                : products.filter(p => p.category === activeFilter);
+                    <div class="p-5 flex-1 flex flex-col">
+                        <a href="${ROBLOX_URL}" target="_blank" rel="noopener noreferrer" class="font-display text-lg text-white hover:text-amber-400 transition-colors break-all leading-tight mb-2 underline decoration-amber-400/60">
+                            ${ROBLOX_URL}
+                        </a>
+                        <a href="${ROBLOX_URL}" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-400 hover:text-amber-300 font-mono break-all mb-4 leading-relaxed">
+                            ${ROBLOX_URL} • ${ROBLOX_URL}
+                        </a>
 
-            grid.innerHTML = filtered.map(product => {
-                const badgeColor = product.badge === 'Limited'
-                    ? 'bg-orange-500 text-black'
-                    : 'bg-amber-400 text-black';
-
-                const sizeSelectorHTML = product.hasSizes ? `
-                    <div class="flex items-center gap-1.5 mt-4">
-                        <span class="text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mr-1">Size:</span>
-                        ${['S', 'M', 'L', 'XL'].map(size => `
-                            <button
-                                onclick="selectSize('${product.id}', '${size}')"
-                                class="w-8 h-8 rounded-lg text-xs font-bold transition-all ${
-                                    selectedSizes[product.id] === size
-                                        ? 'bg-amber-500 text-black shadow-md shadow-amber-500/20'
-                                        : 'bg-zinc-900 border border-zinc-700 text-zinc-400 hover:border-amber-500/50 hover:text-white'
-                                }"
-                            >${size}</button>
-                        `).join('')}
-                    </div>
-                ` : `<div class="mt-4 h-8 flex items-center text-[11px] uppercase tracking-wider text-zinc-500 font-semibold">One Size // Collector Spec</div>`;
-
-                return `
-                    <article class="group glass-card ember-border-hover rounded-3xl p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
-                        <div>
-                            <!-- Mockup Stage -->
-                            <div class="relative rounded-2xl bg-gradient-to-b from-zinc-900/90 to-black/90 border border-zinc-800/80 py-8 px-4 mb-5 overflow-hidden flex items-center justify-center">
-                                <!-- Ambient Hover Glow -->
-                                <div class="absolute inset-0 bg-amber-500/0 group-hover:bg-amber-500/10 transition-colors duration-300"></div>
-                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-widest ${badgeColor}">
-                                    ${product.badge}
-                                </span>
-                                <div class="relative z-10 group-hover:scale-105 transition-transform duration-300">
-                                    ${renderProductMockup(product)}
-                                </div>
-                            </div>
-
-                            <!-- Details -->
-                            <div class="flex items-start justify-between gap-3">
-                                <h3 class="font-display text-2xl tracking-wide text-white uppercase leading-tight">${product.name}</h3>
-                                <span class="font-display text-2xl text-amber-400 shrink-0">$${product.price.toFixed(2)}</span>
-                            </div>
-                            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${product.description}</p>
+                        <!-- Size Selector -->
+                        <div class="flex items-center gap-1.5 mb-4">
+                            ${["S", "M", "L", "XL"].map(size => `
+                                <button onclick="selectSize(${p.id}, '${size}')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer border ${selectedSizes[p.id] === size ? 'bg-amber-400 text-black border-amber-400' : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:border-amber-400/50'}">
+                                    ${size}
+                                </button>
+                            `).join("")}
                         </div>
 
-                        <div>
-                            ${sizeSelectorHTML}
-                            <button
-                                onclick="addToCart('${product.id}', this)"
-                                class="mt-5 w-full py-3.5 rounded-xl bg-zinc-100 hover:bg-amber-500 text-black font-display text-lg tracking-wider uppercase transition-all active:scale-95 flex items-center justify-center gap-2"
-                            >
-                                <i data-lucide="plus" class="w-4 h-4 stroke-[3]"></i>
-                                Add To Cart
+                        <div class="mt-auto flex flex-col gap-2">
+                            <a href="${ROBLOX_URL}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black text-[11px] font-mono text-center break-all transition-all">
+                                ${ROBLOX_URL}
+                            </a>
+                            <button onclick="addToCart(${p.id}, this)" class="w-full py-2.5 px-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-700 hover:border-amber-400 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                                ADD TO CART (FREE)
                             </button>
                         </div>
-                    </article>
-                `;
-            }).join('');
-
-            lucide.createIcons();
+                    </div>
+                </article>
+            `).join("");
         }
 
-        // 4. Filter Handling
-        function filterProducts(category) {
-            activeFilter = category;
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                if (btn.dataset.filter === category) {
-                    btn.className = 'filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-amber-500 text-black shadow-lg shadow-amber-500/20';
-                } else {
-                    btn.className = 'filter-pill px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600';
-                }
-            });
-            renderProducts();
-        }
-
-        document.querySelectorAll('.filter-pill').forEach(btn => {
-            btn.addEventListener('click', () => filterProducts(btn.dataset.filter));
-        });
-
-        // 5. Size Selection
-        function selectSize(productId, size) {
+        window.selectSize = function(productId, size) {
             selectedSizes[productId] = size;
-            renderProducts();
-        }
+            const activeFilter = document.querySelector(".filter-btn.bg-amber-400")?.dataset.filter || "all";
+            renderProducts(activeFilter);
+        };
 
-        // 6. Cart Functions
-        function addToCart(productId, btnElement) {
-            const product = products.find(p => p.id === productId);
-            const size = product.hasSizes ? selectedSizes[productId] : 'OS';
-            const existing = cart.find(item => item.id === productId && item.size === size);
-
+        window.addToCart = function(productId, btn) {
+            const size = selectedSizes[productId];
+            const key = `${productId}-${size}`;
+            const existing = cart.find(item => item.key === key);
             if (existing) {
                 existing.qty += 1;
             } else {
-                cart.push({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    size: size,
-                    qty: 1
-                });
+                cart.push({ key, productId, size, qty: 1, price: 0, title: ROBLOX_URL });
             }
-
             updateCartUI();
-            showToast(`Added ${product.name} (${size})`);
-
-            // Quick visual button feedback
-            if (btnElement) {
-                const original = btnElement.innerHTML;
-                btnElement.innerHTML = `<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i> Added!`;
-                btnElement.classList.add('bg-amber-500');
-                lucide.createIcons();
+            if (btn) {
+                const orig = btn.textContent;
+                btn.textContent = "ADDED! ✓";
+                btn.classList.add("border-amber-400", "text-amber-400");
                 setTimeout(() => {
-                    btnElement.innerHTML = original;
-                    btnElement.classList.remove('bg-amber-500');
-                    lucide.createIcons();
-                }, 800);
+                    btn.textContent = orig;
+                    btn.classList.remove("border-amber-400", "text-amber-400");
+                }, 900);
             }
-        }
+        };
 
-        function updateQty(index, delta) {
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
+        window.changeQty = function(key, delta) {
+            const item = cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
             updateCartUI();
-        }
-
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
+        };
 
         function updateCartUI() {
-            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            cartCountEl.textContent = totalQty;
+            checkoutBtn.disabled = totalQty === 0;
 
-            document.getElementById('cart-badge').textContent = totalItems;
-            document.getElementById('drawer-item-count').textContent = `(${totalItems} ${totalItems === 1 ? 'item' : 'items'})`;
-            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
-            document.getElementById('checkout-btn').disabled = cart.length === 0;
-
-            const container = document.getElementById('cart-items-container');
             if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-16">
-                        <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mb-4">
-                            <i data-lucide="shopping-bag" class="w-7 h-7 text-zinc-600"></i>
-                        </div>
-                        <p class="font-display text-2xl text-zinc-300 uppercase">Your cart is empty</p>
-                        <p class="text-xs text-zinc-500 mt-1">Add some heat from Drop 001 to get started.</p>
-                    </div>`;
-            } else {
-                container.innerHTML = cart.map((item, idx) => `
-                    <div class="flex gap-4 p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800">
-                        <div class="w-20 h-20 rounded-xl overflow-hidden bg-zinc-950 border border-amber-500/30 shrink-0">
-                            <img src="image.jpg" alt="${item.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/100x100/18181b/f59e0b?text=JTD';">
-                        </div>
-                        <div class="flex-1 flex flex-col justify-between">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <h4 class="font-display text-lg text-white leading-tight uppercase">${item.name}</h4>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Size: ${item.size}</span>
-                                </div>
-                                <button onclick="removeFromCart(${idx})" class="text-zinc-500 hover:text-red-400 transition-colors p-1">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                            <div class="flex items-center justify-between mt-2">
-                                <div class="flex items-center gap-2 bg-zinc-950 rounded-lg border border-zinc-800 p-1">
-                                    <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded flex items-center justify-center text-zinc-300 hover:bg-zinc-800">-</button>
-                                    <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-                                    <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded flex items-center justify-center text-zinc-300 hover:bg-zinc-800">+</button>
-                                </div>
-                                <span class="font-display text-lg text-amber-400">$${(item.price * item.qty).toFixed(2)}</span>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
+                cartItemsEl.innerHTML = `<p class="text-zinc-500 text-sm text-center py-12">Your cart is empty.</p>`;
+                cartSubtotalEl.textContent = "$0.00";
+                return;
             }
-            lucide.createIcons();
+
+            cartItemsEl.innerHTML = cart.map(item => `
+                <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center gap-3">
+                    <img src="jac.png" alt="Jacket" onerror="this.src='https://placehold.co/80x80/18181b/fbbf24?text=7'" class="w-14 h-14 rounded-lg object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <a href="${ROBLOX_URL}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-amber-400 hover:underline break-all block leading-tight">${ROBLOX_URL}</a>
+                        <p class="text-xs text-zinc-400 mt-1">Size: <strong class="text-white">${item.size}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="changeQty('${item.key}', -1)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty('${item.key}', 1)" class="w-6 h-6 rounded bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join("");
+
+            cartSubtotalEl.textContent = "$0.00";
         }
 
-        // 7. Drawer Open / Close
-        const cartDrawer = document.getElementById('cart-drawer');
-        const cartBackdrop = document.getElementById('cart-backdrop');
+        // Filters
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove("bg-amber-400", "text-black");
+                    b.classList.add("bg-zinc-900", "text-zinc-300", "border", "border-zinc-800");
+                });
+                btn.classList.add("bg-amber-400", "text-black");
+                btn.classList.remove("bg-zinc-900", "text-zinc-300", "border", "border-zinc-800");
+                renderProducts(btn.dataset.filter);
+            });
+        });
 
+        // Cart drawer open/close
         function openCart() {
-            cartBackdrop.classList.remove('hidden');
-            setTimeout(() => {
-                cartBackdrop.classList.remove('opacity-0');
-                cartDrawer.classList.remove('translate-x-full');
-            }, 10);
+            cartBackdrop.classList.remove("hidden");
+            setTimeout(() => cartBackdrop.classList.remove("opacity-0"), 10);
+            cartDrawer.classList.remove("translate-x-full");
         }
-
         function closeCart() {
-            cartBackdrop.classList.add('opacity-0');
-            cartDrawer.classList.add('translate-x-full');
-            setTimeout(() => cartBackdrop.classList.add('hidden'), 300);
+            cartBackdrop.classList.add("opacity-0");
+            cartDrawer.classList.add("translate-x-full");
+            setTimeout(() => cartBackdrop.classList.add("hidden"), 300);
         }
 
-        document.getElementById('open-cart-btn').addEventListener('click', openCart);
-        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
-        cartBackdrop.addEventListener('click', closeCart);
+        document.getElementById("cart-toggle-btn").addEventListener("click", openCart);
+        document.getElementById("cart-close-btn").addEventListener("click", closeCart);
+        cartBackdrop.addEventListener("click", closeCart);
 
-        // 8. Checkout Modal
-        const checkoutModal = document.getElementById('checkout-modal');
-        document.getElementById('checkout-btn').addEventListener('click', () => {
+        // Checkout Modal
+        checkoutBtn.addEventListener("click", () => {
             if (cart.length === 0) return;
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            document.getElementById('modal-total').textContent = `$${subtotal.toFixed(2)}`;
-            document.getElementById('order-number').textContent = `#JTD-${Math.floor(1000 + Math.random() * 9000)}`;
             closeCart();
-            checkoutModal.classList.remove('hidden');
-            checkoutModal.classList.add('flex');
+            checkoutModal.classList.remove("hidden");
+            checkoutModal.classList.add("flex");
             cart = [];
             updateCartUI();
         });
-
-        document.getElementById('close-modal-btn').addEventListener('click', () => {
-            checkoutModal.classList.add('hidden');
-            checkoutModal.classList.remove('flex');
+        document.getElementById("close-modal-btn").addEventListener("click", () => {
+            checkoutModal.classList.add("hidden");
+            checkoutModal.classList.remove("flex");
         });
 
-        // 9. Newsletter Signup
-        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        // Newsletter form
+        document.getElementById("newsletter-form").addEventListener("submit", (e) => {
             e.preventDefault();
-            const emailInput = document.getElementById('newsletter-email');
-            const msg = document.getElementById('newsletter-msg');
-            msg.textContent = `LOCKED IN! ${emailInput.value} is on the Drop 002 VIP list.`;
-            msg.classList.remove('hidden');
-            emailInput.value = '';
-            showToast('Welcome to the Drop List!');
+            document.getElementById("newsletter-msg").classList.remove("hidden");
+            document.getElementById("newsletter-email").value = "";
         });
 
-        // 10. Toast Utility
-        let toastTimeout;
-        function showToast(text) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-text').textContent = text;
-            toast.classList.remove('opacity-0', 'translate-y-4');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-            }, 2200);
-        }
-
-        // Initial Render
-        document.addEventListener('DOMContentLoaded', () => {
-            renderProducts();
-            updateCartUI();
-            lucide.createIcons();
-        });
+        // Initialize
+        renderProducts("all");
+        updateCartUI();
     </script>
 </body>
 </html>
